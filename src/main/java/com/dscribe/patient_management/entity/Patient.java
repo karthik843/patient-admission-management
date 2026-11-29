@@ -13,23 +13,36 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-   @NotBlank(message = "Patient name is required")
+  @NotBlank(message = "Patient name is required")
 @Size(min = 2, max = 100, message = "Name must be 2 to 100 characters")
+@Pattern(regexp = "^[a-zA-Z ]+$", message = "Name must contain only letters")
 private String name;
-
 @NotNull(message = "Age is required")
 @Min(value = 0, message = "Age cannot be negative")
 @Max(value = 120, message = "Age cannot exceed 120")
 private Integer age;
    @NotBlank(message = "Gender is required")
+@Pattern(regexp = "Male|Female|Other", message = "Invalid gender")
 private String gender;
 
 @NotBlank(message = "Ward is required")
+@Pattern(
+    regexp = "^(General Ward|ICU|Emergency Ward|Private Ward)$",
+    message = "Invalid ward selected"
+)
 private String ward;
    @NotBlank(message = "Department is required")
+@Pattern(
+    regexp = "^(Cardiology|Neurology|Orthopedics|Pediatrics|General Medicine)$",
+    message = "Invalid department selected"
+)
 private String department;
 
 @NotBlank(message = "Doctor is required")
+@Pattern(
+    regexp = "^(Dr\\. Kumar|Dr\\. Ravi|Dr\\. Priya|Dr\\. Anil)$",
+    message = "Invalid doctor selected"
+)
 private String doctor;
     @NotNull(message = "Admission date is required")
 @PastOrPresent(message = "Admission date cannot be in the future")

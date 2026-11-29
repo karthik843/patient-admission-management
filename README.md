@@ -62,14 +62,16 @@ npm run dev
 
 Frontend URL: `http://localhost:5173`
 
+
 ## Screenshots
 
+### Patient Admission Dashboard
+
 ![Patient Admission Dashboard](dashboard.png)
-Add screenshots of:
-- Dashboard
-- Add Patient form
-- Patient list
-- Search and filters
+
+## GitHub Repository
+
+https://github.com/karthik843/patient-admission-management
 
 ## Developer
 
