@@ -73,8 +73,6 @@ Frontend URL: `http://localhost:5173`
 
 https://github.com/karthik843/patient-admission-management
 
-Live Demo: https://patient-admission-management-five.vercel.app/
-
 ## Developer  
 
 Karthik A S
