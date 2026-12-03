@@ -146,13 +146,6 @@ setEditId(null);
 }
   }
 
-  const admitted = patients.filter(
-    patient => patient.status === 'Admitted'
-  ).length;
-
-  const discharged = patients.filter(
-    patient => patient.status === 'Discharged'
-  ).length;
 const filteredPatients = patients.filter(patient =>
   patient.name.toLowerCase().includes(search.toLowerCase()) &&
   (wardFilter === '' || patient.ward === wardFilter) &&
@@ -166,27 +159,27 @@ const displayedPatients =
   return (
     <div className="app">
       <aside className="sidebar">
-        <h2>CarePoint</h2>
+        <h2>🏥 CarePoint</h2>
         <p>Hospital Management</p>
        <div
   className={`menu ${activeMenu === 'Dashboard' ? 'active' : ''}`}
   onClick={() => setActiveMenu('Dashboard')}
 >
-  Dashboard
+  📊 Dashboard
 </div>
 
 <div
   className={`menu ${activeMenu === 'Patients' ? 'active' : ''}`}
   onClick={() => setActiveMenu('Patients')}
 >
-  Patients
+  👨‍⚕️ Patients
 </div>
 
 <div
   className={`menu ${activeMenu === 'Admissions' ? 'active' : ''}`}
   onClick={() => setActiveMenu('Admissions')}
 >
-  Admissions
+  🛏️ Admissions
 </div>
       </aside>
 
@@ -300,7 +293,11 @@ const displayedPatients =
                     <td>{patient.ward}</td>
                     <td>{patient.department}</td>
                     <td>{patient.doctor}</td>
-                    <td>{patient.status}</td>
+                  <td>
+  <span className={`status-badge ${patient.status.toLowerCase()}`}>
+    {patient.status}
+  </span>
+</td>
                     <td>
   <button
     type="button"
